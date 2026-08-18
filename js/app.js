@@ -1,10 +1,11 @@
 /**
  * PRANAV SALUNKHE — NOIR PORTFOLIO APPLICATION JAVASCRIPT
  * Features:
- * 1. Dedicated "Me Outside Work" Collage View (Subtle Non-Trivial Triggers & Handdrawn Pencil Annotations).
- * 2. Persistent Generative Background Curves with Organic Card Boundary Morphing.
- * 3. Spider-Verse Single-Burst Glitch: Random red/blue angle vectors & subtle dimensional shifts, firing once per hover.
- * 4. Synchronized All-Text Theme Toggle Glitch & All-Lowercase Content.
+ * 1. Procedural Web Audio SFX Engine (Glitch bursts, Curve eruptions, Card border suction/morph).
+ * 2. Dedicated "Me Outside Work" Collage View (Subtle Non-Trivial Triggers & Handdrawn Pencil Annotations).
+ * 3. Persistent Generative Background Curves with Organic Card Boundary Morphing.
+ * 4. Spider-Verse Single-Burst Glitch: Random red/blue angle vectors & subtle dimensional shifts, firing once per hover.
+ * 5. Synchronized All-Text Theme Toggle Glitch & All-Lowercase Content.
  */
 
 // SVG Icon definitions for clean vector rendering
@@ -44,6 +45,139 @@ function glitchifyText(text) {
   }).join(' ');
 }
 
+// ==============================================================================
+// 0. HIGH-RELIABILITY AUDIO SFX ENGINE (Embedded PCM WAV Assets)
+// ==============================================================================
+let isAudioFeatureEnabled = false; // Controlled completely via content.yaml
+let isAudioMuted = false;
+let lastGlitchAudioTime = 0;
+
+// Pre-instantiated audio pools for zero-latency, glitch-free polyphony
+const glitchPool = [];
+const eruptionPool = [];
+const cardLapsePool = [];
+
+function initAudioPools() {
+  if (typeof SOUND_GLITCH_URI === 'undefined') return;
+  for (let i = 0; i < 6; i++) {
+    const a = new Audio(SOUND_GLITCH_URI);
+    a.volume = 0.85;
+    glitchPool.push(a);
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = new Audio(SOUND_ERUPTION_URI);
+    a.volume = 0.95;
+    eruptionPool.push(a);
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = new Audio(SOUND_CARD_LAPSE_URI);
+    a.volume = 0.85;
+    cardLapsePool.push(a);
+  }
+}
+
+initAudioPools();
+
+let glitchIdx = 0;
+let eruptionIdx = 0;
+let cardLapseIdx = 0;
+
+function playFromPool(pool, idxVarName) {
+  if (!isAudioFeatureEnabled || isAudioMuted || pool.length === 0) return;
+  let idx;
+  if (idxVarName === 'glitch') {
+    idx = glitchIdx;
+    glitchIdx = (glitchIdx + 1) % pool.length;
+  } else if (idxVarName === 'eruption') {
+    idx = eruptionIdx;
+    eruptionIdx = (eruptionIdx + 1) % pool.length;
+  } else {
+    idx = cardLapseIdx;
+    cardLapseIdx = (cardLapseIdx + 1) % pool.length;
+  }
+
+  const audio = pool[idx];
+  if (!audio) return;
+  audio.currentTime = 0;
+  const p = audio.play();
+  if (p !== undefined) {
+    p.catch(() => {});
+  }
+}
+
+// Touch audio pool on user interaction to satisfy browser autoplay requirements
+['pointerdown', 'mousedown', 'mousemove', 'mouseenter', 'click', 'keydown', 'touchstart'].forEach(evt => {
+  window.addEventListener(evt, () => {
+    if (glitchPool.length === 0 && typeof SOUND_GLITCH_URI !== 'undefined') {
+      initAudioPools();
+    }
+  }, { once: true, passive: true });
+});
+
+// Sound 1: Spider-Verse Glitch Burst
+function playGlitchSFX(intensity = 1.0) {
+  if (!isAudioFeatureEnabled || isAudioMuted) return;
+  const now = Date.now();
+  if (now - lastGlitchAudioTime < 35) return;
+  lastGlitchAudioTime = now;
+  playFromPool(glitchPool, 'glitch');
+}
+
+// Sound 2: Curve Eruption Sound
+function playEruptionSFX() {
+  if (!isAudioFeatureEnabled || isAudioMuted) return;
+  playFromPool(eruptionPool, 'eruption');
+}
+
+// Sound 3: Card Border Lapse / Suction Sound
+function playCardLapseSFX() {
+  if (!isAudioFeatureEnabled || isAudioMuted) return;
+  playFromPool(cardLapsePool, 'cardLapse');
+}
+
+// Initialize Sound Toggle UI Button
+function initSoundToggle() {
+  const soundBtn = document.getElementById('sound-toggle');
+  const soundLabel = document.getElementById('sound-toggle-label');
+  if (!soundBtn) return;
+
+  const divider = soundBtn.nextElementSibling;
+
+  if (!isAudioFeatureEnabled) {
+    soundBtn.style.display = 'none';
+    if (divider && divider.classList.contains('pill-divider')) {
+      divider.style.display = 'none';
+    }
+    return;
+  }
+
+  soundBtn.style.display = 'inline-flex';
+  if (divider && divider.classList.contains('pill-divider')) {
+    divider.style.display = 'inline';
+  }
+
+  function updateSoundUI() {
+    if (isAudioMuted) {
+      soundBtn.classList.add('muted');
+      if (soundLabel) soundLabel.textContent = 'audio: off';
+    } else {
+      soundBtn.classList.remove('muted');
+      if (soundLabel) soundLabel.textContent = 'audio: on';
+    }
+  }
+
+  updateSoundUI();
+
+  soundBtn.addEventListener('click', () => {
+    isAudioMuted = !isAudioMuted;
+    localStorage.setItem('portfolio_audio_muted', isAudioMuted ? 'true' : 'false');
+    updateSoundUI();
+    if (!isAudioMuted) {
+      playGlitchSFX(1.2);
+    }
+  });
+}
+
 // Fetch and initialize portfolio from content.yaml
 async function loadPortfolio() {
   const loadingEl = document.getElementById('loading-state');
@@ -62,6 +196,13 @@ async function loadPortfolio() {
     }
     const data = window.jsyaml.load(yamlText);
     userConfig = data;
+
+    // Configure audio feature toggle from YAML
+    isAudioFeatureEnabled = Boolean(
+      (data.features && data.features.sound_effects === true) ||
+      (data.audio && data.audio.enabled === true) ||
+      data.sound_enabled === true
+    );
 
     // Hydrate all sections
     renderMeta(data);
@@ -83,6 +224,7 @@ async function loadPortfolio() {
     }
 
     // Initialize systems
+    initSoundToggle();
     initThemeToggle();
     initPersistentCurvesCanvas();
     initCustomCursor();
@@ -394,6 +536,7 @@ function initOutsideWorkView() {
     if (!outsideView) return;
 
     // Subtle Spiderverse dimension slice shift on entry
+    playGlitchSFX(1.3);
     if (glitchOverlay) {
       glitchOverlay.classList.remove('active');
       void glitchOverlay.offsetWidth;
@@ -401,6 +544,7 @@ function initOutsideWorkView() {
     }
 
     outsideView.classList.add('active');
+    document.body.classList.add('outside-work-open');
     if (appRoot) appRoot.classList.add('dimmed-by-outside');
     if (mainNavbar) mainNavbar.style.opacity = '0';
     if (mainFooter) mainFooter.style.opacity = '0';
@@ -411,6 +555,7 @@ function initOutsideWorkView() {
   function closeOutsideView() {
     if (!outsideView) return;
 
+    playGlitchSFX(1.1);
     if (glitchOverlay) {
       glitchOverlay.classList.remove('active');
       void glitchOverlay.offsetWidth;
@@ -418,6 +563,7 @@ function initOutsideWorkView() {
     }
 
     outsideView.classList.remove('active');
+    document.body.classList.remove('outside-work-open');
     if (appRoot) appRoot.classList.remove('dimmed-by-outside');
     if (mainNavbar) mainNavbar.style.opacity = '1';
     if (mainFooter) mainFooter.style.opacity = '1';
@@ -490,7 +636,11 @@ function initPersistentCurvesCanvas() {
         
         el.addEventListener('mouseenter', () => {
           const state = cardStates.get(el);
-          if (state) state.targetAttraction = 1;
+          if (state) {
+            state.targetAttraction = 1;
+            // Play subtle magnetic harmonic absorption SFX as curves wrap card border
+            playCardLapseSFX();
+          }
         });
 
         el.addEventListener('mouseleave', () => {
@@ -587,6 +737,8 @@ function initPersistentCurvesCanvas() {
         seed: Math.random() * 60,
         createdAt: frameCount
       });
+      // Play warm gentle sub-bass curve eruption swell SFX
+      playEruptionSFX();
     }
 
     const numPoints = 80;
@@ -670,6 +822,9 @@ function initWordGlitchSingleTrigger() {
       if (hasGlitched) return;
       hasGlitched = true;
 
+      // Play subtle Spider-verse digital micro glitch SFX
+      playGlitchSFX(1.0);
+
       const angle = Math.random() * Math.PI * 2;
       const dist = 2 + Math.random() * 2;
       const redX = (-dist * Math.cos(angle)).toFixed(2);
@@ -728,6 +883,9 @@ function initThemeToggle() {
   toggleBtn.addEventListener('click', () => {
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'noir';
     const nextTheme = currentTheme === 'noir' ? 'cream' : 'noir';
+
+    // Play richer glitch burst sound
+    playGlitchSFX(1.6);
 
     if (glitchOverlay) {
       glitchOverlay.classList.remove('active');
@@ -796,7 +954,7 @@ function initCustomCursor() {
 
   function addInteractiveListeners() {
     const interactives = document.querySelectorAll(
-      'a, button, .btn, .skill-pill, .social-chip, .portrait-card, .metric-card, .project-card, .pub-card, .achievement-card, .glitch-word, .theme-toggle, .collage-item, .outside-work-trigger'
+      'a, button, .btn, .skill-pill, .social-chip, .portrait-card, .metric-card, .project-card, .pub-card, .achievement-card, .glitch-word, .theme-toggle, .sound-toggle, .collage-item, .outside-work-trigger'
     );
 
     interactives.forEach(el => {
@@ -851,7 +1009,10 @@ function initCopyActions(email) {
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => showToast());
+      navigator.clipboard.writeText(text).then(() => {
+        playGlitchSFX(0.7);
+        showToast();
+      });
     } else {
       const textArea = document.createElement('textarea');
       textArea.value = text;
@@ -862,6 +1023,7 @@ function initCopyActions(email) {
       textArea.select();
       try {
         document.execCommand('copy');
+        playGlitchSFX(0.7);
         showToast();
       } catch (err) {
         console.error('Copy fallback failed', err);

@@ -4,6 +4,13 @@
 # all content is in lowercase english.
 # ==============================================================================
 
+# feature toggles
+features:
+  sound_effects: false # set to true to enable subtle audio interactions
+
+audio:
+  enabled: false
+
 personal:
   name: "pranav salunkhe"
   headline: "software development engineer & ai systems builder"
@@ -247,4 +254,4 @@ outside_work:
 meta:
   site_title: "pranav salunkhe — software engineer & ai systems"
   meta_description: "portfolio of pranav salunkhe — sde at verint, ai systems researcher, and software builder."
-  footer_text: "designed with quiet minimalism • powered by yaml"
+  footer_text: "ripples of distortion radiated out through that point of impact, shifting everything just a tiny bit. but enough."
