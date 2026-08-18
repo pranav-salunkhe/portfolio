@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pranav salunkhe — software engineer & ai systems</title>
+  <meta name="description" content="portfolio of pranav salunkhe — software development engineer at verint, ai systems researcher, and software builder.">
+  <meta name="author" content="pranav salunkhe">
+
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="pranav salunkhe — software engineer & ai systems">
+  <meta property="og:description" content="software development engineer at verint, ai systems researcher, and software builder.">
+  <meta property="og:image" content="IMG_6638.JPG.jpeg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts: Editorial Serif + Modern Clean Sans + JetBrains Mono + Hand-drawn Editorial Italic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="custom-cursor-enabled lowercase-mode">
+  <!-- Custom Luxury Noir Trailing Cursor -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Fullscreen Spiderverse Glitch Transition Overlay -->
+  <div id="screen-glitch" class="screen-glitch" aria-hidden="true">
+    <div class="glitch-slice slice-1"></div>
+    <div class="glitch-slice slice-2"></div>
+    <div class="glitch-slice slice-3"></div>
+    <div class="glitch-slice slice-4"></div>
+  </div>
+
+  <!-- Ambient background lighting & generative curves canvas -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="navbar">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" id="nav-brand">
+        <span class="brand-monogram">ps</span>
+        <span class="brand-name" id="brand-name">pranav salunkhe</span>
+      </a>
+
+      <nav class="site-nav" aria-label="main navigation">
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">about</a></li>
+          <li><a href="#experience" class="nav-link">experience</a></li>
+          <li><a href="#projects" class="nav-link">projects</a></li>
+          <li><a href="#publications" class="nav-link">research</a></li>
+          <li><a href="#achievements" class="nav-link">achievements</a></li>
+          <li><a href="#outside-work" class="nav-link outside-work-trigger secret-nav-link" id="nav-outside-work" title="me outside work">outside work ↗</a></li>
+          <li><a href="#contact" class="nav-link contact-pill">contact</a></li>
+        </ul>
+
+        <!-- Dark / Light Theme Spiderverse Toggle Button -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="toggle color theme" title="toggle noir / cream theme">
+          <span class="theme-toggle-icon">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
+          <span class="theme-toggle-label" id="theme-toggle-label">noir</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container (Populated dynamically from content.yaml) -->
+  <main id="app-root" class="site-main">
+    
+    <!-- Loading skeleton state -->
+    <div id="loading-state" class="container loading-container">
+      <div class="skeleton-hero">
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-line skeleton-subtitle"></div>
+        <div class="skeleton-line skeleton-bio"></div>
+      </div>
+    </div>
+
+    <!-- Error container fallback if YAML fails -->
+    <div id="error-banner" class="container error-container" style="display: none;">
+      <div class="error-card">
+        <h3>could not load content.yaml</h3>
+        <p>if viewing directly as a local file (<code>file://</code>), modern browsers restrict local fetch requests. please run a local preview server:</p>
+        <pre><code>python3 -m http.server 8000</code></pre>
+        <p>and open <a href="http://localhost:8000" target="_blank">http://localhost:8000</a>.</p>
+      </div>
+    </div>
+
+    <!-- Dynamic Sections Container -->
+    <div id="portfolio-content" class="portfolio-content" style="opacity: 0;">
+      
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section section-fade">
+        <div class="container hero-grid">
+          <div class="hero-text-col">
+            
+            <div class="status-badge-wrapper" id="hero-status-wrapper">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <h1 class="hero-name" id="hero-name">pranav salunkhe</h1>
+            <p class="hero-headline" id="hero-headline">software development engineer & ai systems builder</p>
+
+            <p class="hero-lead" id="hero-lead">
+              <!-- Rendered dynamically -->
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#contact" class="btn btn-primary" id="btn-get-in-touch">
+                <span>get in touch</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="pranav_resume_1.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="btn-resume">
+                <span>view resume</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+              </a>
+              <button class="btn btn-ghost" id="btn-copy-email" title="copy email address">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span class="btn-copy-label">copy email</span>
+              </button>
+            </div>
+
+            <div class="hero-socials" id="hero-socials">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="hero-image-col">
+            <div class="portrait-card" id="portrait-card">
+              <!-- Noir camera viewfinder corners -->
+              <div class="viewfinder-corner vf-tl" aria-hidden="true"></div>
+              <div class="viewfinder-corner vf-tr" aria-hidden="true"></div>
+              <div class="viewfinder-corner vf-bl" aria-hidden="true"></div>
+              <div class="viewfinder-corner vf-br" aria-hidden="true"></div>
+
+              <div class="portrait-frame">
+                <img src="IMG_6638.JPG.jpeg" alt="pranav salunkhe" class="portrait-img" id="hero-avatar">
+                <div class="portrait-ambient"></div>
+                <div class="portrait-shimmer"></div>
+              </div>
+              <div class="portrait-caption">
+                <span class="portrait-location" id="hero-location">bangalore, india</span>
+                <button class="portrait-time outside-work-trigger" id="live-time-display" title="enter outside work view">--:--:-- ist ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Metrics Strip -->
+      <section id="metrics-strip" class="metrics-section section-fade">
+        <div class="container">
+          <div class="metrics-grid" id="metrics-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">profile</span>
+            <h2 class="section-title">about me</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-narrative" id="about-paragraphs">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="about-skills-panel" id="about-skills-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">career</span>
+            <h2 class="section-title">experience</h2>
+          </div>
+          <div class="timeline" id="experience-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section id="projects" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">craft & code</span>
+            <h2 class="section-title">projects & open source</h2>
+          </div>
+          <div class="projects-grid" id="projects-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Research Publications Section -->
+      <section id="publications" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">scholarship</span>
+            <h2 class="section-title">research publications</h2>
+          </div>
+          <div class="publications-list" id="publications-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements Section -->
+      <section id="achievements" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">milestones</span>
+            <h2 class="section-title">achievements & honors</h2>
+          </div>
+          <div class="achievements-grid" id="achievements-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="section section-fade">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">foundation</span>
+            <h2 class="section-title">education</h2>
+          </div>
+          <div class="education-card" id="education-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section contact-section section-fade">
+        <div class="container">
+          <div class="contact-box">
+            <div class="contact-content">
+              <span class="section-subtitle">get in touch</span>
+              <h2 class="contact-title">let’s build something thoughtful together.</h2>
+              <p class="contact-description">
+                whether you want to discuss distributed backend systems, ai query agents, research collaborations, or simply say hello — my inbox is always open.
+              </p>
+              
+              <div class="contact-actions">
+                <a href="mailto:pvsalunkhe2003@gmail.com" class="btn btn-primary btn-large" id="contact-email-btn">
+                  <span>pvsalunkhe2003@gmail.com</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </a>
+                <button class="btn btn-secondary btn-large" id="btn-copy-email-bottom">
+                  <span>copy address</span>
+                </button>
+              </div>
+
+              <div class="contact-social-pills" id="contact-socials-container">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==============================================================================
+       DEDICATED FULLSCREEN "ME OUTSIDE WORK" VIEW (NOT rendered on the same stream)
+       ============================================================================== -->
+  <div id="outside-work-view" class="outside-work-view" aria-hidden="true">
+    <div class="outside-work-header">
+      <div class="container outside-header-inner">
+        <button class="back-btn" id="btn-close-outside-work" aria-label="return to portfolio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>return to portfolio</span>
+          <span class="esc-tag">esc</span>
+        </button>
+
+        <div class="outside-stamp">
+          <span>// off the clock</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container outside-content-wrap">
+      <div class="outside-hero-header">
+        <span class="outside-section-subtitle">personal archive</span>
+        <h1 class="outside-title">me outside work</h1>
+        <p class="outside-intro">a few glimpses of the space, speed, music, and games that keep me grounded when i step away from the terminal.</p>
+      </div>
+
+      <!-- The Collage with Hand-Drawn Curvy Pencil Annotations Pointing UP -->
+      <div class="collage-container" id="collage-container">
+        
+        <!-- 1. Room / Desk (IMG_6642) -->
+        <div class="collage-item item-room" style="--rotation: -1.2deg;">
+          <div class="collage-photo-frame">
+            <img src="IMG_6642.jpg" alt="my room, the place where i cook" class="collage-img" loading="lazy">
+            <div class="collage-film-grain"></div>
+          </div>
+          <div class="handdrawn-annotation annotation-room">
+            <!-- Curvy Hand-drawn Pencil SVG Arrow Pointing UP into Photo -->
+            <svg class="pencil-curve curve-room" width="120" height="60" viewBox="0 0 120 60" fill="none">
+              <path d="M95,50 C70,45 35,32 18,12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3, 1.5" class="pencil-path"></path>
+              <path d="M10,22 L17,10 L26,20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p class="pencil-text">“my room, the place where i cook”</p>
+          </div>
+        </div>
+
+        <!-- 2. Diecast Cars (IMG_6641) -->
+        <div class="collage-item item-cars" style="--rotation: 2.2deg;">
+          <div class="collage-photo-frame">
+            <img src="IMG_6641.jpg" alt="mcqueen, sf90, 765lt, m3gtr" class="collage-img" loading="lazy">
+            <div class="collage-film-grain"></div>
+          </div>
+          <div class="handdrawn-annotation annotation-cars">
+            <!-- Curvy Hand-drawn Pencil SVG Arrow Pointing UP into Photo -->
+            <svg class="pencil-curve curve-cars" width="130" height="65" viewBox="0 0 130 65" fill="none">
+              <path d="M20,52 C45,46 75,32 95,12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3, 1.5" class="pencil-path"></path>
+              <path d="M86,20 L96,10 L103,22" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p class="pencil-text">“mcqueen, sf90, 765lt, m3gtr”</p>
+          </div>
+        </div>
+
+        <!-- 3. FIFA Setup (IMG_6643) -->
+        <div class="collage-item item-fifa" style="--rotation: -2.5deg;">
+          <div class="collage-photo-frame">
+            <img src="IMG_6643.jpg" alt="bet you can't beat me at fifa" class="collage-img" loading="lazy">
+            <div class="collage-film-grain"></div>
+          </div>
+          <div class="handdrawn-annotation annotation-fifa">
+            <!-- Curvy Hand-drawn Pencil SVG Arrow Pointing UP into Photo -->
+            <svg class="pencil-curve curve-fifa" width="130" height="60" viewBox="0 0 130 60" fill="none">
+              <path d="M100,50 C75,45 40,32 20,12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3, 1.5" class="pencil-path"></path>
+              <path d="M12,22 L19,10 L28,20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p class="pencil-text">“bet you can't beat me at fifa”</p>
+          </div>
+        </div>
+
+        <!-- 4. Piano & Sheet Music (IMG_6644) -->
+        <div class="collage-item item-piano" style="--rotation: 1.8deg;">
+          <div class="collage-photo-frame">
+            <img src="IMG_6644.jpg" alt="i am a really good pianist - guess the song in the sheet" class="collage-img" loading="lazy">
+            <div class="collage-film-grain"></div>
+          </div>
+          <div class="handdrawn-annotation annotation-piano">
+            <!-- Curvy Hand-drawn Pencil SVG Arrow Pointing UP into Photo -->
+            <svg class="pencil-curve curve-piano" width="140" height="65" viewBox="0 0 140 65" fill="none">
+              <path d="M25,52 C50,46 80,32 105,12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3, 1.5" class="pencil-path"></path>
+              <path d="M96,20 L106,10 L113,22" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p class="pencil-text">“i am a really good pianist - guess the song in the sheet”</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="outside-footer-note">
+        <p>— back to building systems that matter.</p>
+        <button class="btn btn-secondary back-btn-bottom" id="btn-close-outside-work-bottom">
+          <span>return to portfolio</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="main-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-name" id="footer-name">pranav salunkhe</p>
+        <p class="footer-meta" id="footer-text">designed with quiet minimalism • powered by yaml</p>
+      </div>
+      <div class="footer-right">
+        <a href="#outside-work" class="footer-link outside-work-trigger" id="footer-outside-work">me outside work ↗</a>
+        <a href="#hero" class="back-to-top" id="btn-back-to-top" aria-label="back to top">
+          <span>top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification for copy action -->
+  <div id="toast" class="toast" role="status" aria-live="polite">email copied to clipboard</div>
+
+  <!-- Scripts: Local JS-YAML parser followed by application logic -->
+  <script src="js/js-yaml.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

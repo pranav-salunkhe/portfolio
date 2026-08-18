@@ -1,0 +1,250 @@
+# ==============================================================================
+# pranav salunkhe - portfolio configuration (yaml)
+# ==============================================================================
+# all content is in lowercase english.
+# ==============================================================================
+
+personal:
+  name: "pranav salunkhe"
+  headline: "software development engineer & ai systems builder"
+  location: "bangalore, india"
+  timezone: "Asia/Kolkata"
+  email: "pvsalunkhe2003@gmail.com"
+  phone: "+91 9175510124"
+  avatar: "IMG_6638.JPG.jpeg"
+  resume_pdf: "pranav_resume_1.pdf"
+  status_badge: "open to work"
+  
+about:
+  lead: "building scalable backend architectures, llm microservices, and graph systems."
+  paragraphs:
+    - "i am a software development engineer at verint (macheye team), where i design high-throughput distributed services, optimize data model impact analysis with graph systems, and integrate generative ai to power enterprise insights."
+    - "previously a founding engineer at kalppo and mentara, shipping ai-driven education platforms and products from 0 to 1. when not in production, i research nlp, clinical question answering, and software reliability optimisation."
+
+# key metrics highlighted on the hero / overview
+metrics:
+  - number: "0% → 70%"
+    label: "test coverage across 9 microservices in under 2 months"
+  - number: "1000+"
+    label: "vulnerabilities cleared in jdk 25 enterprise migration"
+  - number: "air 1227"
+    label: "jee main (99.9 percentile out of 1m+ candidates)"
+  - number: "ace award"
+    label: "highest developer-level award for innovation at verint"
+
+# social & professional links
+socials:
+  - name: "github"
+    username: "@pranav-salunkhe"
+    url: "https://github.com/pranav-salunkhe"
+    icon: "github"
+  - name: "linkedin"
+    username: "in/pranav-salunkhe"
+    url: "https://linkedin.com/in/pranav-salunkhe"
+    icon: "linkedin"
+  - name: "twitter / x"
+    username: "@realbruhnav"
+    url: "https://twitter.com/realbruhnav"
+    icon: "twitter"
+  - name: "google scholar"
+    username: "pranav salunkhe"
+    url: "https://scholar.google.com/citations?user=fKhWYHQAAAAJ&hl=en"
+    icon: "scholar"
+  - name: "email"
+    username: "pvsalunkhe2003@gmail.com"
+    url: "mailto:pvsalunkhe2003@gmail.com"
+    icon: "mail"
+
+# work experience
+experience:
+  - company: "verint"
+    team: "macheye (acquired startup team)"
+    role: "software development engineer"
+    location: "bangalore, india"
+    website: "https://verint.com"
+    period: "jun 2025 – present"
+    current: true
+    highlights:
+      - "took unit test coverage from 0% to 70% in under 2 months across 6 java microservices and 3 python services by building a custom testing framework that prioritises files using cyclomatic complexity, git churn and existing coverage, enforced as a github check on every pr."
+      - "built a graph-based downstream impact analysis feature for data model changes on opensearch; replaced a manual jira workflow that took hours to days with lookups that run in milliseconds (one-time graph build under 10s)."
+      - "migrated a legacy codebase of hundreds of thousands of lines from jdk 17 to jdk 25, clearing 1000+ vulnerabilities including critical csrf/ssrf fixes; everything shipped to production."
+      - "integrated llms into macheye’s business insights feature (trends, anomalies, seasonalities) to cut down its verbiage, improving customer satisfaction (csat) by 80%."
+      - "restructured a single scattered nlq service into 3 modular llm microservices (nlq, insights, sql join optimiser), collaborating with us and uk teams; first on the team to work out and document llm access, driving ai adoption across a 30-person team."
+    tags:
+      - "java"
+      - "python"
+      - "jdk 25"
+      - "opensearch"
+      - "graph architecture"
+      - "llms"
+      - "microservices"
+
+  - company: "verint"
+    team: "r&d architecture"
+    role: "intern, r&d – architecture"
+    location: "bangalore, india"
+    website: "https://verint.com"
+    period: "may 2024 – jul 2024"
+    current: false
+    highlights:
+      - "developed a natural language query generator powered by llms; presented to sr. director data engineering, hong wang."
+      - "reduced 2000+ lines of legacy code to less than 600 using retrieval augmented generation and neo4j; improved suggested query relevancy by 61.51% as measured by kullback-leibler divergence score."
+    tags:
+      - "rag"
+      - "neo4j"
+      - "python"
+      - "llms"
+      - "information retrieval"
+
+  - company: "kalppo (formerly mentara)"
+    team: "founding team"
+    role: "software developer – founding team"
+    location: "remote"
+    website: "https://kalppo.com"
+    period: "jul 2024 – apr 2025"
+    current: false
+    highlights:
+      - "built mentara, an ai-driven mentorship platform: onboarded 50+ mentors within 1 month of launch, acquired 200+ users and generated 1l+ in revenue within 4 months, before pivoting to kalppo."
+      - "engineered kalppo, an ai powered adaptive learning platform that improved learner assessment scores by 15–30% across subjects and grade levels; generated lois of over 1cr+ pitching 5+ coaching institutes across india."
+      - "solely developed a whatsapp bot for learning on the go that garnered 150+ users in under 7 days of launch."
+    tags:
+      - "founding engineer"
+      - "full stack"
+      - "ai edtech"
+      - "whatsapp bot"
+      - "system design"
+
+# featured projects & builds
+projects:
+  - title: "baylish"
+    tagline: "tool to fight engagement farming in short-form content"
+    badge: "reddit launch • 14k+ views"
+    description: "paste the url of any instagram/youtube reel or short and it reports whether the claims in the content are factual, verifiable, or have no backing."
+    tags:
+      - "python"
+      - "fastapi"
+      - "fact-checking"
+      - "ai verification"
+    link: "https://github.com/pranav-salunkhe"
+    link_text: "github repository"
+
+  - title: "samaritanai"
+    tagline: "ai-assisted tool to simplify contributing to open source"
+    badge: "product hunt • 150+ visits in 5 days"
+    description: "shipped an ai-assisted tool to simplify open source contributions. reported a clerk.dev bug acknowledged by their team, leading to a one-on-one with aviral bhatnagar, founder at ajvc."
+    tags:
+      - "next.js"
+      - "openai"
+      - "clerk"
+      - "typescript"
+    link: "https://samaritanai.xyz"
+    link_text: "samaritanai.xyz"
+
+  - title: "hrevelio"
+    tagline: "automated code enhancement tool to improve devex"
+    badge: "buildtheflow hackathon winner"
+    description: "automated code enhancement tool using genai orchestration. selected as orkes ambassador. partnered with orkes and nitk for a nationwide hackathon with 3,000+ participants and 500+ hosted."
+    tags:
+      - "next.js"
+      - "orkes conductor"
+      - "genai"
+      - "devex"
+    link: "https://github.com/pranav-salunkhe"
+    link_text: "project details"
+
+# research publications
+publications:
+  - title: "named entity recognition approaches for multihop reasoning based clinical question answering systems"
+    authors: "salunkhe p., a. prakash, dr. s. kamath"
+    venue: "ieee ic3-2025"
+    year: "2025"
+    type: "conference paper"
+    description: "investigating multihop entity extraction and semantic reasoning paradigms to enhance clinical diagnostic question-answering pipelines."
+    link: "https://ieeexplore.ieee.org"
+
+  - title: "comparative analysis of software reliability using grey wolf optimisation and machine learning"
+    authors: "salunkhe p., s. kelkar, a. agarwal, c. rajput, m. das, b. r mohan"
+    venue: "ieee iatmsi-2024"
+    year: "2024"
+    type: "conference paper"
+    description: "evaluating meta-heuristic optimization (grey wolf) coupled with predictive machine learning models for estimating software fault density and system reliability."
+    link: "https://ieeexplore.ieee.org"
+
+# achievements & honors
+achievements:
+  - title: "ace performance award"
+    issuer: "verint"
+    detail: "highest developer-level award, received for exceptional engineering innovation and cross-functional leadership."
+    icon: "trophy"
+
+  - title: "99.9 percentile • air 1227"
+    issuer: "jee main 2021"
+    detail: "all india rank 1227 among over 1,000,000 candidates nationwide. air 6733 in jee advanced 2021; 99.96 percentile in mhtcet 2021."
+    icon: "award"
+
+  - title: "google foobar challenge"
+    issuer: "google"
+    detail: "invited by google to solve advanced algorithmic challenges; successfully reached level 3."
+    icon: "code"
+
+  - title: "academic gold medal"
+    issuer: "city pride jr. college"
+    detail: "awarded gold medal for overall academic excellence and top institutional ranking."
+    icon: "medal"
+
+# education
+education:
+  - institution: "national institute of technology, karnataka (nitk)"
+    location: "surathkal, karnataka"
+    degree: "bachelor of technology in information technology"
+    cgpa: "8.13 cgpa"
+    period: "dec. 2021 – may 2025"
+    details: "coursework: distributed systems, database systems, computer networks, machine learning, data structures & algorithms."
+
+# skills overview
+skills:
+  - category: "languages"
+    items: ["java (jdk 25)", "python", "typescript", "javascript", "sql", "c/c++", "html/css"]
+  - category: "ai & llm architecture"
+    items: ["rag systems", "llm microservices", "neo4j / graph dbs", "prompt engineering", "evaluation (kl divergence)", "vector embeddings"]
+  - category: "backend & systems"
+    items: ["opensearch", "restful apis", "microservices architecture", "redis", "distributed impact analysis", "database design"]
+  - category: "frameworks & devex"
+    items: ["fastapi", "next.js", "spring boot", "docker", "git / github actions", "orkes conductor", "ci/cd"]
+
+# outside work collage memories
+outside_work:
+  title: "me outside work"
+  subtitle: "off the clock • the analog life"
+  intro: "a few glimpses of the space, speed, music, and games that keep me grounded when i step away from the terminal."
+  items:
+    - id: "room"
+      image: "IMG_6642.jpg"
+      annotation: "my room, the place where i cook"
+      tag: "the space"
+      rotation: "-1.5deg"
+      crop: "landscape"
+    - id: "cars"
+      image: "IMG_6641.jpg"
+      annotation: "mcqueen, sf90, 765lt, m3gtr"
+      tag: "diecast collection"
+      rotation: "2deg"
+      crop: "portrait"
+    - id: "fifa"
+      image: "IMG_6643.jpg"
+      annotation: "bet you can't beat me at fifa"
+      tag: "fifa sessions"
+      rotation: "-2deg"
+      crop: "square"
+    - id: "piano"
+      image: "IMG_6644.jpg"
+      annotation: "i am a really good pianist - guess the song in the sheet"
+      tag: "keys & sheet music"
+      rotation: "1.5deg"
+      crop: "portrait"
+
+# footer & meta settings
+meta:
+  site_title: "pranav salunkhe — software engineer & ai systems"
+  meta_description: "portfolio of pranav salunkhe — sde at verint, ai systems researcher, and software builder."
+  footer_text: "designed with quiet minimalism • powered by yaml"
